@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+
+    <application
+        android:allowBackup="true"
+        android:label="NavSniffer"
+        android:theme="@style/AppTheme">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="landscape">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <receiver
+            android:name=".NavReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.autonavi.amapauto.ACTION_NAVIGATION_STATUS"/>
+                <action android:name="com.autonavi.amapauto.ACTION_NAVIGATION_GUIDE"/>
+                <action android:name="com.autonavi.amapauto.NAVIGATION_STATUS"/>
+                <action android:name="AUTONAVI_STANDARD_BROADCAST_SEND"/>
+                <action android:name="com.autonavi.amapauto.ACTION_NAVI_UPDATE"/>
+                <action android:name="com.autonavi.xmgd.action.NAVIGATION"/>
+                <action android:name="com.autonavi.amapauto.NAVI_INFO"/>
+            </intent-filter>
+        </receiver>
+
+    </application>
+</manifest>
